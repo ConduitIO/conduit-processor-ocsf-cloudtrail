@@ -1,0 +1,34 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5AU2ZV3IE",
+  "arn": "arn:aws:iam::123837392027:user/bert-jan",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSC8Q4X20BJ",
+  "userName": "bert-jan"
+ },
+ "eventTime": "2023-07-10T11:55:10Z",
+ "eventSource": "iam.amazonaws.com",
+ "eventName": "AttachRolePolicy",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_6a7ec681-49a5-4403-99a2-d3c1229e8063 HashiCorp-terraform-exec/0.17.3",
+ "requestParameters": {
+  "roleName": "stratus-red-team-ec2-steal-credentials-role",
+  "policyArn": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+ },
+ "responseElements": null,
+ "requestID": "7fbf2fab-df59-44c0-b33c-f8847753d33f",
+ "eventID": "edc26fa8-655a-4346-9e18-f79b0d9e25de",
+ "readOnly": false,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "iam.amazonaws.com"
+ }
+}

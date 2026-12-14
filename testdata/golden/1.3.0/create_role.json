@@ -1,0 +1,74 @@
+{
+ "activity_id": 1,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "CreateRole",
+  "request": {
+   "uid": "b0561c15-e0c1-4e34-9337-6d60612f45be"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3001,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57 HashiCorp-terraform-exec/0.17.3"
+ },
+ "metadata": {
+  "event_code": "CreateRole",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "ff709962-49b6-494d-8198-cdf0f7e8e666",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688990079000,
+ "type_uid": 300101,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "requestParameters.assumeRolePolicyDocument": "\"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"sts:AssumeRole\\\",\\\"sts:SetSourceIdentity\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":{\\\"AWS\\\":\\\"123837392027\\\"},\\\"Sid\\\":\\\"\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\"",
+  "requestParameters.maxSessionDuration": "3600",
+  "requestParameters.path": "\"/\"",
+  "requestParameters.tags": "[{\"key\":\"StratusRedTeam\",\"value\":\"true\"}]",
+  "responseElements": "{\"role\":{\"arn\":\"arn:aws:iam::123837392027:role/stratus-red-team-ec2-get-password-data-role\",\"assumeRolePolicyDocument\":\"%7B%22Statement%22%3A%5B%7B%22Action%22%3A%5B%22sts%3AAssumeRole%22%2C%22sts%3ASetSourceIdentity%22%5D%2C%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22AWS%22%3A%22123837392027%22%7D%2C%22Sid%22%3A%22%22%7D%5D%2C%22Version%22%3A%222012-10-17%22%7D\",\"createDate\":\"Jul 10, 2023 11:54:39 AM\",\"path\":\"/\",\"roleId\":\"AROATFQR7NSCWWVLB7BES\",\"roleName\":\"stratus-red-team-ec2-get-password-data-role\",\"tags\":[{\"key\":\"StratusRedTeam\",\"value\":\"true\"}]}}",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ },
+ "user": {
+  "name": "stratus-red-team-ec2-get-password-data-role",
+  "type": "Role",
+  "type_id": 99
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "activity_id": 10,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "AttachRolePolicy",
+  "request": {
+   "uid": "7fbf2fab-df59-44c0-b33c-f8847753d33f"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3007,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_6a7ec681-49a5-4403-99a2-d3c1229e8063 HashiCorp-terraform-exec/0.17.3"
+ },
+ "metadata": {
+  "event_code": "AttachRolePolicy",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "edc26fa8-655a-4346-9e18-f79b0d9e25de",
+  "version": "1.10.0"
+ },
+ "policies": [
+  {
+   "uid": "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+  }
+ ],
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688990110000,
+ "type_uid": 300710,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "responseElements": "null",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ },
+ "user": {
+  "name": "stratus-red-team-ec2-steal-credentials-role",
+  "type": "Role",
+  "type_id": 99
+ }
+}

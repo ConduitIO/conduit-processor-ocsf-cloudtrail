@@ -1,0 +1,57 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5AU2ZV3IE",
+  "arn": "arn:aws:iam::123837392027:user/bert-jan",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSC8Q4X20BJ",
+  "userName": "bert-jan"
+ },
+ "eventTime": "2023-07-10T11:54:39Z",
+ "eventSource": "iam.amazonaws.com",
+ "eventName": "CreateRole",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57 HashiCorp-terraform-exec/0.17.3",
+ "requestParameters": {
+  "path": "/",
+  "roleName": "stratus-red-team-ec2-get-password-data-role",
+  "assumeRolePolicyDocument": "{\"Statement\":[{\"Action\":[\"sts:AssumeRole\",\"sts:SetSourceIdentity\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"123837392027\"},\"Sid\":\"\"}],\"Version\":\"2012-10-17\"}",
+  "maxSessionDuration": 3600,
+  "tags": [
+   {
+    "key": "StratusRedTeam",
+    "value": "true"
+   }
+  ]
+ },
+ "responseElements": {
+  "role": {
+   "path": "/",
+   "roleName": "stratus-red-team-ec2-get-password-data-role",
+   "roleId": "AROATFQR7NSCWWVLB7BES",
+   "arn": "arn:aws:iam::123837392027:role/stratus-red-team-ec2-get-password-data-role",
+   "createDate": "Jul 10, 2023 11:54:39 AM",
+   "assumeRolePolicyDocument": "%7B%22Statement%22%3A%5B%7B%22Action%22%3A%5B%22sts%3AAssumeRole%22%2C%22sts%3ASetSourceIdentity%22%5D%2C%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22AWS%22%3A%22123837392027%22%7D%2C%22Sid%22%3A%22%22%7D%5D%2C%22Version%22%3A%222012-10-17%22%7D",
+   "tags": [
+    {
+     "key": "StratusRedTeam",
+     "value": "true"
+    }
+   ]
+  }
+ },
+ "requestID": "b0561c15-e0c1-4e34-9337-6d60612f45be",
+ "eventID": "ff709962-49b6-494d-8198-cdf0f7e8e666",
+ "readOnly": false,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "iam.amazonaws.com"
+ }
+}

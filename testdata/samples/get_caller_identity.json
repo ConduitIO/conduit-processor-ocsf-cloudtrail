@@ -1,0 +1,31 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5AU2ZV3IE",
+  "arn": "arn:aws:iam::123837392027:user/bert-jan",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSC8Q4X20BJ",
+  "userName": "bert-jan"
+ },
+ "eventTime": "2023-07-10T11:54:38Z",
+ "eventSource": "sts.amazonaws.com",
+ "eventName": "GetCallerIdentity",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57 HashiCorp-terraform-exec/0.17.3",
+ "requestParameters": null,
+ "responseElements": null,
+ "requestID": "32171ab8-c4ab-42e0-af37-4536b0bed016",
+ "eventID": "c51ec284-c59d-4e86-8dc2-a81867b807be",
+ "readOnly": true,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "sts.amazonaws.com"
+ }
+}

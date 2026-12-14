@@ -1,0 +1,73 @@
+{
+ "activity_id": 1,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "name": "stratus-red-team-nmfalu-gfjyeaypjt",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSCYG26CT6RI",
+   "uid_alt": "arn:aws:iam::123837392027:user/stratus-red-team-nmfalu-gfjyeaypjt"
+  }
+ },
+ "api": {
+  "operation": "ConsoleLogin",
+  "service": {
+   "name": "signin.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3002,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "stratus-red-team_01190e38-873e-4cc4-aede-7ceb7ffc2a4a"
+ },
+ "is_mfa": false,
+ "metadata": {
+  "event_code": "ConsoleLogin",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "70e5932e-9022-4b38-837e-ca10dad94eb7",
+  "version": "1.10.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688991795000,
+ "type_uid": 300201,
+ "unmapped": {
+  "additionalEventData.LoginTo": "\"https://console.aws.amazon.com/console/home\"",
+  "additionalEventData.MobileVersion": "\"No\"",
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsConsoleSignIn\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "requestParameters": "null",
+  "tlsDetails": "{\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"signin.aws.amazon.com\",\"tlsVersion\":\"TLSv1.3\"}"
+ },
+ "user": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "name": "stratus-red-team-nmfalu-gfjyeaypjt",
+  "type": "IAMUser",
+  "uid": "AIDATFQR7NSCYG26CT6RI",
+  "uid_alt": "arn:aws:iam::123837392027:user/stratus-red-team-nmfalu-gfjyeaypjt"
+ }
+}

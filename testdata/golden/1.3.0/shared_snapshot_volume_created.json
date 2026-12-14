@@ -1,0 +1,35 @@
+{
+ "activity_id": 0,
+ "category_uid": 0,
+ "class_uid": 0,
+ "metadata": {
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "time": 1688990123000,
+ "type_uid": 0,
+ "unmapped": {
+  "awsRegion": "\"us-east-1\"",
+  "eventCategory": "\"Management\"",
+  "eventID": "\"895dc875-cb08-45a5-b8c2-9158838741c0\"",
+  "eventName": "\"SharedSnapshotVolumeCreated\"",
+  "eventSource": "\"ec2.amazonaws.com\"",
+  "eventTime": "\"2023-07-10T11:55:23Z\"",
+  "eventType": "\"AwsServiceEvent\"",
+  "eventVersion": "\"1.08\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "recipientAccountId": "\"123837392027\"",
+  "requestParameters": "null",
+  "responseElements": "null",
+  "serviceEventDetails": "{\"snapshotId\":\"snap-0e83092ae538da583\"}",
+  "sharedEventID": "\"b81f7fe5-36b5-49ea-bbc9-6a9007e733c0\"",
+  "sourceIPAddress": "\"ec2.amazonaws.com\"",
+  "userAgent": "\"ec2.amazonaws.com\"",
+  "userIdentity": "{\"accountId\":\"123837392027\",\"invokedBy\":\"ec2.amazonaws.com\"}"
+ }
+}

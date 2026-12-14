@@ -1,0 +1,36 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSCYG26CT6RI",
+  "arn": "arn:aws:iam::123837392027:user/stratus-red-team-nmfalu-gfjyeaypjt",
+  "accountId": "123837392027",
+  "userName": "stratus-red-team-nmfalu-gfjyeaypjt"
+ },
+ "eventTime": "2023-07-10T12:23:15Z",
+ "eventSource": "signin.amazonaws.com",
+ "eventName": "ConsoleLogin",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "stratus-red-team_01190e38-873e-4cc4-aede-7ceb7ffc2a4a",
+ "requestParameters": null,
+ "responseElements": {
+  "ConsoleLogin": "Success"
+ },
+ "additionalEventData": {
+  "LoginTo": "https://console.aws.amazon.com/console/home",
+  "MobileVersion": "No",
+  "MFAUsed": "No"
+ },
+ "eventID": "70e5932e-9022-4b38-837e-ca10dad94eb7",
+ "readOnly": false,
+ "eventType": "AwsConsoleSignIn",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.3",
+  "cipherSuite": "TLS_AES_128_GCM_SHA256",
+  "clientProvidedHostHeader": "signin.aws.amazon.com"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "activity_id": 99,
+ "activity_name": "CreateAccessKey",
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "CreateAccessKey",
+  "request": {
+   "uid": "6e516ef1-9cd8-47ad-b467-3f672af5d137"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3001,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "stratus-red-team_61e3765a-ab18-4da8-b5ac-4ec10986ed4b"
+ },
+ "metadata": {
+  "event_code": "CreateAccessKey",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "64b7de64-bf53-47ae-b7e3-d30cb1b5136e",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688991869000,
+ "type_uid": 300199,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "responseElements": "{\"accessKey\":{\"accessKeyId\":\"AKIATFQR7NSC3ZO6PKAZ\",\"createDate\":\"Jul 10, 2023 12:24:29 PM\",\"status\":\"Active\",\"userName\":\"stratus-red-team-backdoor-u-user\"}}",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ },
+ "user": {
+  "name": "stratus-red-team-backdoor-u-user",
+  "type": "IAMUser",
+  "type_id": 1
+ }
+}

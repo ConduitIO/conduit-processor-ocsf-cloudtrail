@@ -1,0 +1,76 @@
+{
+ "activity_id": 10,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "PutRolePolicy",
+  "request": {
+   "uid": "65317b60-bffe-41d6-834a-3829d8263189"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3007,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57 HashiCorp-terraform-exec/0.17.3"
+ },
+ "metadata": {
+  "event_code": "PutRolePolicy",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "6c1eed73-00ee-4810-8009-c9ce5990c100",
+  "version": "1.10.0"
+ },
+ "policies": [
+  {
+   "name": "inline-policy"
+  }
+ ],
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688990079000,
+ "type_uid": 300710,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "requestParameters.policyDocument": "\"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"ec2:Describe*\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\"",
+  "responseElements": "null",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ },
+ "user": {
+  "name": "stratus-red-team-ec2-get-password-data-role",
+  "type": "Role",
+  "type_id": 99
+ }
+}

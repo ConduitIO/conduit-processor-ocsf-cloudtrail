@@ -1,0 +1,40 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5AU2ZV3IE",
+  "arn": "arn:aws:iam::123837392027:user/bert-jan",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSC8Q4X20BJ",
+  "userName": "bert-jan"
+ },
+ "eventTime": "2023-07-10T12:24:29Z",
+ "eventSource": "iam.amazonaws.com",
+ "eventName": "CreateAccessKey",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "stratus-red-team_61e3765a-ab18-4da8-b5ac-4ec10986ed4b",
+ "requestParameters": {
+  "userName": "stratus-red-team-backdoor-u-user"
+ },
+ "responseElements": {
+  "accessKey": {
+   "accessKeyId": "AKIATFQR7NSC3ZO6PKAZ",
+   "status": "Active",
+   "userName": "stratus-red-team-backdoor-u-user",
+   "createDate": "Jul 10, 2023 12:24:29 PM"
+  }
+ },
+ "requestID": "6e516ef1-9cd8-47ad-b467-3f672af5d137",
+ "eventID": "64b7de64-bf53-47ae-b7e3-d30cb1b5136e",
+ "readOnly": false,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "iam.amazonaws.com"
+ }
+}

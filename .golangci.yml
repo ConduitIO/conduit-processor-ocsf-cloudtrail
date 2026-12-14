@@ -105,6 +105,11 @@ linters:
           - gocognit
           - gosec
           - maintidx
+          - errchkjson
+          - thelper
+          - wrapcheck
+          - noctx
+          - forcetypeassert
         path: _test\.go
       - linters:
           - goconst

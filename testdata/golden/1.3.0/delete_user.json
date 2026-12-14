@@ -1,0 +1,70 @@
+{
+ "activity_id": 6,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "DeleteUser",
+  "request": {
+   "uid": "b123750a-4f42-46dc-a2b4-680a3f82be43"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3001,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/dev (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.20 (go1.17.6; linux; amd64) HashiCorp-terraform-exec/0.17.3"
+ },
+ "metadata": {
+  "event_code": "DeleteUser",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "08edca58-402f-4cc6-86dd-fa349a46bca3",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688992114000,
+ "type_uid": 300106,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "responseElements": "null",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ },
+ "user": {
+  "name": "stratus-red-team-nmfalu-gfjyeaypjt",
+  "type": "IAMUser",
+  "type_id": 1
+ }
+}

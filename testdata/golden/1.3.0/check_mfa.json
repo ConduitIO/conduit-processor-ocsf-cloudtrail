@@ -1,0 +1,35 @@
+{
+ "activity_id": 0,
+ "category_uid": 0,
+ "class_uid": 0,
+ "metadata": {
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "time": 1688992051000,
+ "type_uid": 0,
+ "unmapped": {
+  "additionalEventData": "{\"MfaType\":\"Virtual MFA\"}",
+  "awsRegion": "\"us-east-1\"",
+  "eventCategory": "\"Management\"",
+  "eventID": "\"74b4a7d6-764d-4ec8-bbd4-91e7a84e6780\"",
+  "eventName": "\"CheckMfa\"",
+  "eventSource": "\"signin.amazonaws.com\"",
+  "eventTime": "\"2023-07-10T12:27:31Z\"",
+  "eventType": "\"AwsConsoleSignIn\"",
+  "eventVersion": "\"1.08\"",
+  "managementEvent": "true",
+  "readOnly": "false",
+  "recipientAccountId": "\"123837392027\"",
+  "requestParameters": "null",
+  "responseElements": "{\"CheckMfa\":\"Success\"}",
+  "sourceIPAddress": "\"10.8.8.10\"",
+  "tlsDetails": "{\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"us-east-1.signin.aws.amazon.com\",\"tlsVersion\":\"TLSv1.3\"}",
+  "userAgent": "\"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:102.0) Gecko/20100101 Firefox/102.0\"",
+  "userIdentity": "{\"accessKeyId\":\"\",\"accountId\":\"123837392027\",\"principalId\":\"AIDATFQR7NSC5AU2ZV3IE\",\"type\":\"IAMUser\",\"userName\":\"bert-jan\"}"
+ }
+}

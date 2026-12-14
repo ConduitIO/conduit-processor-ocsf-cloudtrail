@@ -1,0 +1,66 @@
+{
+ "activity_id": 2,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSCUXC3DDDP",
+   "name": "benjamin",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5U6Q3TMDR",
+   "uid_alt": "arn:aws:iam::123837392027:user/benjamin"
+  }
+ },
+ "api": {
+  "operation": "ListUsers",
+  "request": {
+   "uid": "fd7ec609-e7ab-4152-a56d-ec20b1845da3"
+  },
+  "service": {
+   "name": "iam.amazonaws.com"
+  }
+ },
+ "category_uid": 6,
+ "class_uid": 6003,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "Boto3/1.26.165 Python/3.10.6 Linux/5.19.0-46-generic Botocore/1.29.165"
+ },
+ "metadata": {
+  "event_code": "ListUsers",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "4a81a319-3f88-4f76-a01d-4f206b7e1c0d",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "10.248.16.43"
+ },
+ "status": "Success",
+ "status_id": 1,
+ "time": 1688989413000,
+ "type_uid": 600302,
+ "unmapped": {
+  "eventCategory": "\"Management\"",
+  "eventType": "\"AwsApiCall\"",
+  "managementEvent": "true",
+  "readOnly": "true",
+  "requestParameters": "null",
+  "responseElements": "null",
+  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5AU2ZV3IE",
+  "arn": "arn:aws:iam::123837392027:user/bert-jan",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSC8Q4X20BJ",
+  "userName": "bert-jan"
+ },
+ "eventTime": "2023-07-10T11:55:16Z",
+ "eventSource": "ec2.amazonaws.com",
+ "eventName": "RunInstances",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "192.168.10.20",
+ "userAgent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_6a7ec681-49a5-4403-99a2-d3c1229e8063 HashiCorp-terraform-exec/0.17.3",
+ "errorCode": "Client.InvalidParameterValue",
+ "errorMessage": "Value (stratus-red-team-ec2-steal-credentials-instance) for parameter iamInstanceProfile.name is invalid. Invalid IAM Instance Profile name",
+ "requestParameters": {
+  "instancesSet": {
+   "items": [
+    {
+     "imageId": "ami-029eb80bc237bec6f",
+     "minCount": 1,
+     "maxCount": 1
+    }
+   ]
+  },
+  "instanceType": "t3.micro",
+  "blockDeviceMapping": {},
+  "monitoring": {
+   "enabled": false
+  },
+  "disableApiTermination": false,
+  "disableApiStop": false,
+  "clientToken": "C75407B7-621F-4F77-8BF7-635FD3F04F74",
+  "networkInterfaceSet": {
+   "items": [
+    {
+     "networkInterfaceId": "eni-076fa9fb98a2500a7",
+     "deviceIndex": 0,
+     "deleteOnTermination": false
+    }
+   ]
+  },
+  "iamInstanceProfile": {
+   "name": "stratus-red-team-ec2-steal-credentials-instance"
+  },
+  "ebsOptimized": false,
+  "tagSpecificationSet": {
+   "items": [
+    {
+     "resourceType": "instance",
+     "tags": [
+      {
+       "key": "StratusRedTeam",
+       "value": "true"
+      }
+     ]
+    }
+   ]
+  },
+  "creditSpecification": {
+   "cpuCredits": "unlimited"
+  },
+  "hibernationOptions": {
+   "configured": false
+  }
+ },
+ "responseElements": null,
+ "requestID": "b22f234c-cb1a-4cfc-8605-5ac533f6b84d",
+ "eventID": "4a131b73-a4cd-44ce-8757-e3ad55c22e43",
+ "readOnly": false,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com"
+ }
+}
