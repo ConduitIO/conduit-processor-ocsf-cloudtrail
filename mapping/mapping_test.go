@@ -230,7 +230,7 @@ func TestNothingDropped_Samples(t *testing.T) {
 }
 
 var eventNames = []string{
-	"ConsoleLogin", "CheckMfa", "AssumeRole", "GetSessionToken", "CreateUser", "DeleteRole", "AttachUserPolicy",
+	eventConsoleLogin, "CheckMfa", "AssumeRole", "GetSessionToken", "CreateUser", "DeleteRole", "AttachUserPolicy",
 	"PutRolePolicy", "CreateAccessKey", "EnableMFADevice", "GetCallerIdentity", "ListBuckets", "RunInstances",
 	"DescribeInstances", "DeleteBucket", "TagResource", "Frobnicate", "BatchWriteItem",
 }
@@ -305,7 +305,7 @@ func TestNothingDropped_Property(t *testing.T) {
 		t.Run(v, rapid.MakeCheck(func(rt *rapid.T) {
 			src := sample(t, rapid.SampledFrom(sampleNames).Draw(rt, "sample"))
 			if rapid.Bool().Draw(rt, "rename") {
-				src["eventName"] = rapid.SampledFrom(eventNames).Draw(rt, "eventName")
+				src[fieldEventName] = rapid.SampledFrom(eventNames).Draw(rt, fieldEventName)
 			}
 			for i := range rapid.IntRange(0, 5).Draw(rt, "extras") {
 				addRandom(rt, src, "x"+strconv.Itoa(i))
@@ -324,7 +324,7 @@ func TestNothingDropped_Property(t *testing.T) {
 				rt.Fatal(err)
 			}
 			for _, viol := range m.Schema().Validate(decodeJSON(rt, b), ocsf.Options{}) {
-				rt.Fatalf("invalid OCSF: %s (class %d, eventName %v)", viol, res.ClassUID, src["eventName"])
+				rt.Fatalf("invalid OCSF: %s (class %d, eventName %v)", viol, res.ClassUID, src[fieldEventName])
 			}
 		}))
 	}
@@ -338,8 +338,8 @@ func TestUnconvertible(t *testing.T) {
 	}{
 		{"list_users", "eventTime", "yesterday", "eventTime"},
 		{"list_users", "eventTime", nil, "eventTime"},
-		{"list_users", "eventName", json.Number("7"), "eventName"},
-		{"list_users", "userIdentity.userName", map[string]any{}, "userIdentity.userName"},
+		{"list_users", fieldEventName, json.Number("7"), fieldEventName},
+		{"list_users", fieldUserName, map[string]any{}, fieldUserName},
 		{"assume_role", "userIdentity.sessionContext.attributes.mfaAuthenticated", "maybe", "userIdentity.sessionContext.attributes.mfaAuthenticated"},
 		{"assume_role", "userIdentity.sessionContext.attributes.creationDate", "10 July", "userIdentity.sessionContext.attributes.creationDate"},
 		{"console_login", "additionalEventData.MFAUsed", "Sometimes", "additionalEventData.MFAUsed"},
@@ -395,7 +395,7 @@ func TestUnknownTypeIsBaseEventWithEverythingUnmapped(t *testing.T) {
 	}
 	// no eventName at all
 	src := sample(t, "list_users")
-	delete(src, "eventName")
+	delete(src, fieldEventName)
 	if res, err := mapper(t, ocsf.Version1100).Map(src); err != nil || res.ClassUID != 0 {
 		t.Fatalf("%v %v", res, err)
 	}
@@ -472,7 +472,7 @@ func FuzzMap(f *testing.F) {
 		}
 		f.Add(b)
 	}
-	f.Add([]byte(`{"eventType":"AwsApiCall","eventName":"X","eventTime":"2023-07-10T12:00:00Z","resources":[1,{"ARN":2}]}`))
+	f.Add([]byte(`{"eventType":"AwsApiCall",fieldEventName:"X","eventTime":"2023-07-10T12:00:00Z","resources":[1,{"ARN":2}]}`))
 	m130, _ := New(ocsf.Version130)
 	m110, _ := New(ocsf.Version1100)
 	f.Fuzz(func(t *testing.T, b []byte) {

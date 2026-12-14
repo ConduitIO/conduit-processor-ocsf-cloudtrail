@@ -131,7 +131,7 @@ func (b *builder) common(name string) error {
 		{"eventID", "metadata.uid"},
 		{"eventVersion", "metadata.log_version"},
 		{"eventSource", "api.service.name"},
-		{"eventName", "api.operation"},
+		{fieldEventName, "api.operation"},
 		{"requestID", "api.request.uid"},
 		{"apiVersion", "api.version"},
 		{"awsRegion", "cloud.region"},
@@ -176,7 +176,7 @@ func (b *builder) actor() error {
 		{"userIdentity.type", "actor.user.type"},
 		{"userIdentity.principalId", "actor.user.uid"},
 		{"userIdentity.arn", "actor.user.uid_alt"},
-		{"userIdentity.userName", "actor.user.name"},
+		{fieldUserName, "actor.user.name"},
 		{"userIdentity.accountId", "actor.user.account.uid"},
 		{"userIdentity.accessKeyId", "actor.user.credential_uid"},
 		{"userIdentity.invokedBy", "actor.invoked_by"},
@@ -312,7 +312,7 @@ func (b *builder) authentication(name string, millis int64) (int, error) {
 		return 0, err
 	}
 	b.copyActorUser()
-	if name == "ConsoleLogin" {
+	if name == eventConsoleLogin {
 		res, err := b.t.peekString("responseElements.ConsoleLogin")
 		if err != nil {
 			return 0, err

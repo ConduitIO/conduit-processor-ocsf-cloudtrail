@@ -115,7 +115,7 @@ func (m *Mapper) Map(ev map[string]any) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	name, err := t.peekString("eventName")
+	name, err := t.peekString(fieldEventName)
 	if err != nil {
 		return nil, err
 	}
@@ -189,6 +189,13 @@ func (e *InvalidMappingError) Error() string {
 	return CodeMappingInvalid + ": " + strings.Join(parts, "; ")
 }
 
+// CloudTrail names used in more than one place.
+const (
+	fieldEventName    = "eventName"
+	fieldUserName     = "userIdentity.userName"
+	eventConsoleLogin = "ConsoleLogin"
+)
+
 type kind int
 
 const (
@@ -209,7 +216,7 @@ func classify(eventType, source, name string) kind {
 	switch {
 	case name == "":
 		return kindBase
-	case eventType == "AwsConsoleSignIn" && name == "ConsoleLogin":
+	case eventType == "AwsConsoleSignIn" && name == eventConsoleLogin:
 		return kindAuth
 	case eventType != "AwsApiCall":
 		return kindBase
