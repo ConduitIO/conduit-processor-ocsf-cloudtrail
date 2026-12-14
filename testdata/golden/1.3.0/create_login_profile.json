@@ -55,13 +55,23 @@
  "time": 1688991904000,
  "type_uid": 300103,
  "unmapped": {
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "false",
-  "requestParameters.passwordResetRequired": "false",
-  "responseElements": "{\"loginProfile\":{\"createDate\":\"Jul 10, 2023 12:25:04 PM\",\"passwordResetRequired\":false,\"userName\":\"stratus-red-team-login-profile-user\"}}",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters.passwordResetRequired": false,
+  "responseElements": {
+   "loginProfile": {
+    "createDate": "Jul 10, 2023 12:25:04 PM",
+    "passwordResetRequired": false,
+    "userName": "stratus-red-team-login-profile-user"
+   }
+  },
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "iam.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
  },
  "user": {
   "name": "stratus-red-team-login-profile-user",

@@ -57,13 +57,17 @@
  "time": 1688990082000,
  "type_uid": 300201,
  "unmapped": {
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "true",
-  "requestParameters": "null",
-  "responseElements": "null",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"sts.us-east-1.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": true,
+  "requestParameters": null,
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "sts.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
  },
  "user": {
   "account": {

@@ -25,6 +25,8 @@ import (
 
 	"github.com/conduitio/conduit-commons/config"
 	"github.com/conduitio/conduit-commons/opencdc"
+	opencdcv1 "github.com/conduitio/conduit-commons/proto/opencdc/v1"
+	opencdcv2 "github.com/conduitio/conduit-commons/proto/opencdc/v2"
 	"github.com/conduitio/conduit-commons/schema"
 	ocsfvalidate "github.com/conduitio/conduit-processor-ocsf-validate"
 	sdk "github.com/conduitio/conduit-processor-sdk"
@@ -315,4 +317,56 @@ func FuzzProcess(f *testing.F) {
 			t.Fatalf("%T", o)
 		}
 	})
+}
+
+// TestUnmappedNumbersCrossTheHostBoundaryExactly: unmapped keeps original
+// values, numbers as json.Number. Processor SDK v0.10.2 always declares
+// structured values v2, which carries them exactly; under v1 (a protobuf
+// Struct, float64 numbers) an integer above 2^53 is refused, never rounded.
+func TestUnmappedNumbersCrossTheHostBoundaryExactly(t *testing.T) {
+	p := &Processor{}
+	if err := p.Configure(context.Background(), config.Config{"version": "1.3.0"}); err != nil {
+		t.Fatal(err)
+	}
+	in := strings.Replace(string(samplePayload(t, "list_users")), `"requestParameters": null`,
+		`"requestParameters": {"big": 9007199254740993, "dec": 0.1000000000000000055511151231257827, "neg": -1e400}`, 1)
+	if !strings.Contains(in, "9007199254740993") {
+		t.Fatal("sample shape changed")
+	}
+	out := p.Process(context.Background(), []opencdc.Record{s3Record(opencdc.RawData(in))})
+	r, ok := out[0].(sdk.SingleRecord)
+	if !ok {
+		t.Fatalf("%v", out[0])
+	}
+	um := r.Payload.After.(opencdc.StructuredData)["unmapped"].(map[string]any)
+	rp, ok := um["requestParameters"].(map[string]any)
+	if !ok || rp["big"] != json.Number("9007199254740993") {
+		t.Fatalf("unmapped requestParameters %#v", um["requestParameters"])
+	}
+
+	var v2 opencdcv2.Record
+	if err := opencdc.Record(r).ToProtoV2(&v2); err != nil {
+		t.Fatalf("v2: %v", err)
+	}
+	var back opencdc.Record
+	if err := back.FromProtoV2(&v2); err != nil {
+		t.Fatal(err)
+	}
+	brp := back.Payload.After.(opencdc.StructuredData)["unmapped"].(map[string]any)["requestParameters"].(map[string]any)
+	// v2 returns an integer that fits as int64 and any other number as a
+	// json.Number with its original literal; either way the value is exact.
+	if got, ok := brp["big"].(int64); !ok || got != 9007199254740993 {
+		t.Errorf("v2 big: %#v", brp["big"])
+	}
+	for k, want := range map[string]string{"dec": "0.1000000000000000055511151231257827", "neg": "-1e400"} {
+		got, ok := brp[k].(json.Number)
+		if !ok || got.String() != want {
+			t.Errorf("v2 %s: %#v, want %s", k, brp[k], want)
+		}
+	}
+
+	var v1 opencdcv1.Record
+	if err := opencdc.Record(r).ToProto(&v1); !errors.Is(err, opencdc.ErrIntegerNotRepresentable) {
+		t.Fatalf("v1: want ErrIntegerNotRepresentable, got %v", err)
+	}
 }

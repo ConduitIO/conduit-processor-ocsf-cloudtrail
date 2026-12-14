@@ -55,13 +55,25 @@
  "time": 1688991785000,
  "type_uid": 300101,
  "unmapped": {
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "false",
-  "requestParameters.path": "\"/\"",
-  "responseElements": "{\"user\":{\"arn\":\"arn:aws:iam::123837392027:user/stratus-red-team-nmfalu-gfjyeaypjt\",\"createDate\":\"Jul 10, 2023 12:23:05 PM\",\"path\":\"/\",\"userId\":\"AIDATFQR7NSCYG26CT6RI\",\"userName\":\"stratus-red-team-nmfalu-gfjyeaypjt\"}}",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters.path": "/",
+  "responseElements": {
+   "user": {
+    "arn": "arn:aws:iam::123837392027:user/stratus-red-team-nmfalu-gfjyeaypjt",
+    "createDate": "Jul 10, 2023 12:23:05 PM",
+    "path": "/",
+    "userId": "AIDATFQR7NSCYG26CT6RI",
+    "userName": "stratus-red-team-nmfalu-gfjyeaypjt"
+   }
+  },
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "iam.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
  },
  "user": {
   "name": "stratus-red-team-nmfalu-gfjyeaypjt",

@@ -55,16 +55,40 @@
  "time": 1688990079000,
  "type_uid": 300701,
  "unmapped": {
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "false",
-  "requestParameters.assumeRolePolicyDocument": "\"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"sts:AssumeRole\\\",\\\"sts:SetSourceIdentity\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Principal\\\":{\\\"AWS\\\":\\\"123837392027\\\"},\\\"Sid\\\":\\\"\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\"",
-  "requestParameters.maxSessionDuration": "3600",
-  "requestParameters.path": "\"/\"",
-  "requestParameters.tags": "[{\"key\":\"StratusRedTeam\",\"value\":\"true\"}]",
-  "responseElements": "{\"role\":{\"arn\":\"arn:aws:iam::123837392027:role/stratus-red-team-ec2-get-password-data-role\",\"assumeRolePolicyDocument\":\"%7B%22Statement%22%3A%5B%7B%22Action%22%3A%5B%22sts%3AAssumeRole%22%2C%22sts%3ASetSourceIdentity%22%5D%2C%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22AWS%22%3A%22123837392027%22%7D%2C%22Sid%22%3A%22%22%7D%5D%2C%22Version%22%3A%222012-10-17%22%7D\",\"createDate\":\"Jul 10, 2023 11:54:39 AM\",\"path\":\"/\",\"roleId\":\"AROATFQR7NSCWWVLB7BES\",\"roleName\":\"stratus-red-team-ec2-get-password-data-role\",\"tags\":[{\"key\":\"StratusRedTeam\",\"value\":\"true\"}]}}",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"iam.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters.assumeRolePolicyDocument": "{\"Statement\":[{\"Action\":[\"sts:AssumeRole\",\"sts:SetSourceIdentity\"],\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"123837392027\"},\"Sid\":\"\"}],\"Version\":\"2012-10-17\"}",
+  "requestParameters.maxSessionDuration": 3600,
+  "requestParameters.path": "/",
+  "requestParameters.tags": [
+   {
+    "key": "StratusRedTeam",
+    "value": "true"
+   }
+  ],
+  "responseElements": {
+   "role": {
+    "arn": "arn:aws:iam::123837392027:role/stratus-red-team-ec2-get-password-data-role",
+    "assumeRolePolicyDocument": "%7B%22Statement%22%3A%5B%7B%22Action%22%3A%5B%22sts%3AAssumeRole%22%2C%22sts%3ASetSourceIdentity%22%5D%2C%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22AWS%22%3A%22123837392027%22%7D%2C%22Sid%22%3A%22%22%7D%5D%2C%22Version%22%3A%222012-10-17%22%7D",
+    "createDate": "Jul 10, 2023 11:54:39 AM",
+    "path": "/",
+    "roleId": "AROATFQR7NSCWWVLB7BES",
+    "roleName": "stratus-red-team-ec2-get-password-data-role",
+    "tags": [
+     {
+      "key": "StratusRedTeam",
+      "value": "true"
+     }
+    ]
+   }
+  },
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "iam.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
  },
  "user": {
   "name": "stratus-red-team-ec2-get-password-data-role",

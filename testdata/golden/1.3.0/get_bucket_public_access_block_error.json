@@ -72,16 +72,31 @@
  "time": 1688989364000,
  "type_uid": 600302,
  "unmapped": {
-  "additionalEventData": "{\"AuthenticationMethod\":\"AuthHeader\",\"CipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"SignatureVersion\":\"SigV4\",\"bytesTransferredIn\":0,\"bytesTransferredOut\":359,\"x-amz-id-2\":\"S39k1yWIHzDgb2XqanI+Jv0NWXHBiE68rCfcumquhp3oqZCrsZj4hEghKRikf5McHgRVNYsFBmg=\"}",
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "true",
-  "requestParameters": "{\"Host\":\"invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com\",\"bucketName\":\"invictus-aws-2022-10-27-quygr\",\"publicAccessBlock\":\"\"}",
-  "responseElements": "null",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}",
-  "userIdentity.sessionContext.sessionIssuer": "{}",
-  "userIdentity.sessionContext.webIdFederationData": "{}",
-  "vpcEndpointId": "\"vpce-f40dc59d\""
+  "additionalEventData": {
+   "AuthenticationMethod": "AuthHeader",
+   "CipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "SignatureVersion": "SigV4",
+   "bytesTransferredIn": 0,
+   "bytesTransferredOut": 359,
+   "x-amz-id-2": "S39k1yWIHzDgb2XqanI+Jv0NWXHBiE68rCfcumquhp3oqZCrsZj4hEghKRikf5McHgRVNYsFBmg="
+  },
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": true,
+  "requestParameters": {
+   "Host": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com",
+   "bucketName": "invictus-aws-2022-10-27-quygr",
+   "publicAccessBlock": ""
+  },
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  },
+  "userIdentity.sessionContext.sessionIssuer": {},
+  "userIdentity.sessionContext.webIdFederationData": {},
+  "vpcEndpointId": "vpce-f40dc59d"
  }
 }

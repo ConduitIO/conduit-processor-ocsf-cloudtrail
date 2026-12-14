@@ -57,12 +57,66 @@
  "time": 1688990116000,
  "type_uid": 600301,
  "unmapped": {
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsApiCall\"",
-  "managementEvent": "true",
-  "readOnly": "false",
-  "requestParameters": "{\"blockDeviceMapping\":{},\"clientToken\":\"C75407B7-621F-4F77-8BF7-635FD3F04F74\",\"creditSpecification\":{\"cpuCredits\":\"unlimited\"},\"disableApiStop\":false,\"disableApiTermination\":false,\"ebsOptimized\":false,\"hibernationOptions\":{\"configured\":false},\"iamInstanceProfile\":{\"name\":\"stratus-red-team-ec2-steal-credentials-instance\"},\"instanceType\":\"t3.micro\",\"instancesSet\":{\"items\":[{\"imageId\":\"ami-029eb80bc237bec6f\",\"maxCount\":1,\"minCount\":1}]},\"monitoring\":{\"enabled\":false},\"networkInterfaceSet\":{\"items\":[{\"deleteOnTermination\":false,\"deviceIndex\":0,\"networkInterfaceId\":\"eni-076fa9fb98a2500a7\"}]},\"tagSpecificationSet\":{\"items\":[{\"resourceType\":\"instance\",\"tags\":[{\"key\":\"StratusRedTeam\",\"value\":\"true\"}]}]}}",
-  "responseElements": "null",
-  "tlsDetails": "{\"cipherSuite\":\"ECDHE-RSA-AES128-GCM-SHA256\",\"clientProvidedHostHeader\":\"ec2.us-east-1.amazonaws.com\",\"tlsVersion\":\"TLSv1.2\"}"
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters": {
+   "blockDeviceMapping": {},
+   "clientToken": "C75407B7-621F-4F77-8BF7-635FD3F04F74",
+   "creditSpecification": {
+    "cpuCredits": "unlimited"
+   },
+   "disableApiStop": false,
+   "disableApiTermination": false,
+   "ebsOptimized": false,
+   "hibernationOptions": {
+    "configured": false
+   },
+   "iamInstanceProfile": {
+    "name": "stratus-red-team-ec2-steal-credentials-instance"
+   },
+   "instanceType": "t3.micro",
+   "instancesSet": {
+    "items": [
+     {
+      "imageId": "ami-029eb80bc237bec6f",
+      "maxCount": 1,
+      "minCount": 1
+     }
+    ]
+   },
+   "monitoring": {
+    "enabled": false
+   },
+   "networkInterfaceSet": {
+    "items": [
+     {
+      "deleteOnTermination": false,
+      "deviceIndex": 0,
+      "networkInterfaceId": "eni-076fa9fb98a2500a7"
+     }
+    ]
+   },
+   "tagSpecificationSet": {
+    "items": [
+     {
+      "resourceType": "instance",
+      "tags": [
+       {
+        "key": "StratusRedTeam",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
  }
 }

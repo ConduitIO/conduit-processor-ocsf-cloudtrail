@@ -19,9 +19,11 @@
 // Invariant 6: no CloudTrail field disappears. Every field the mapping places
 // in an OCSF attribute is recorded in Result.Placed; every other field goes to
 // the OCSF unmapped object, keyed by its original path (for example
-// "requestParameters.policyDocument" or "resources[0].extra") with its value
-// as JSON text (design section 2b), so the unmapped map is lossless and fits
-// the record schema's map of strings. A value the mapping must convert and
+// "requestParameters.policyDocument" or "resources[0].extra") with its
+// original decoded value: objects, arrays, strings, booleans, null and
+// json.Number, which keeps every number exact. A time is placed only when
+// its milliseconds hold all of it; otherwise its original string also stays
+// in unmapped. A value the mapping must convert and
 // cannot (a timestamp that is not RFC 3339, an MFA flag that is not a
 // boolean) is an *UnconvertibleError, never a silent default.
 //

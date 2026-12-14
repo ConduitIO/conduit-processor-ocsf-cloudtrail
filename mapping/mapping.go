@@ -15,7 +15,6 @@
 package mapping
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -119,7 +118,7 @@ func (m *Mapper) Map(ev map[string]any) (*Result, error) {
 	if err != nil {
 		return nil, err
 	}
-	millis, err := t.timeMillis("eventTime")
+	millis, timeExact, err := t.timeMillis("eventTime")
 	if err != nil {
 		return nil, err
 	}
@@ -130,7 +129,7 @@ func (m *Mapper) Map(ev map[string]any) (*Result, error) {
 		return m.baseEvent(ev, millis, typ), nil
 	}
 	b := &builder{m: m, t: t, out: map[string]any{}}
-	t.place("eventTime", "time")
+	t.placeTime("eventTime", "time", timeExact)
 
 	var classUID int
 	switch kind {
@@ -341,23 +340,36 @@ func (t *tracker) str(path, out string) (string, bool, error) {
 }
 
 // timeMillis reads an RFC 3339 time as epoch milliseconds. It is required.
-func (t *tracker) timeMillis(path string) (int64, error) {
+// exact reports whether the milliseconds hold the whole time: no digits below
+// a millisecond and a UTC offset of zero. Only an exact time may be placed;
+// otherwise the original string stays in unmapped next to the milliseconds
+// (invariant 6: a sub-millisecond digit or an offset is never dropped).
+func (t *tracker) timeMillis(path string) (ms int64, exact bool, err error) {
 	s, err := t.peekString(path)
 	if err != nil {
-		return 0, err
+		return 0, false, err
 	}
 	if s == "" {
-		return 0, unconvertible(path, "missing")
+		return 0, false, unconvertible(path, "missing")
 	}
 	tm, perr := time.Parse(time.RFC3339Nano, s)
 	if perr != nil {
-		return 0, unconvertible(path, "not an RFC 3339 time")
+		return 0, false, unconvertible(path, "not an RFC 3339 time")
 	}
-	return tm.UnixMilli(), nil
+	_, offset := tm.Zone()
+	return tm.UnixMilli(), offset == 0 && tm.Nanosecond()%int(time.Millisecond) == 0, nil
 }
 
-// unmapped is every source path not in placed, as JSON text: whole subtrees
-// where nothing under them was placed, leaves elsewhere.
+// placeTime places a time read by timeMillis only when it is exact.
+func (t *tracker) placeTime(path, out string, exact bool) {
+	if exact {
+		t.place(path, out)
+	}
+}
+
+// unmapped is every source path not in placed, with its original decoded
+// value (json.Number keeps numbers exact): whole subtrees where nothing under
+// them was placed, leaves elsewhere.
 func (t *tracker) unmapped(placed map[string]string) map[string]any {
 	out := map[string]any{}
 	prefixes := map[string]bool{}
@@ -374,7 +386,7 @@ func (t *tracker) unmapped(placed map[string]string) map[string]any {
 			return
 		}
 		if !prefixes[path] && path != "" {
-			out[path] = jsonText(v)
+			out[path] = v
 			return
 		}
 		switch c := v.(type) {
@@ -396,22 +408,11 @@ func (t *tracker) unmapped(placed map[string]string) map[string]any {
 				walk(el, path+"["+strconv.Itoa(i)+"]")
 			}
 		default:
-			out[path] = jsonText(v)
+			out[path] = v
 		}
 	}
 	walk(t.src, "")
 	return out
-}
-
-func jsonText(v any) string {
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false)
-	if err := enc.Encode(v); err != nil {
-		// json.Number, strings, maps and slices from a decoder always encode.
-		panic(fmt.Sprintf("mapping: re-encoding a decoded value failed: %v", err))
-	}
-	return strings.TrimSuffix(buf.String(), "\n")
 }
 
 func jsonKind(v any) string {

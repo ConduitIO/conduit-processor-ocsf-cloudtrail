@@ -33,6 +33,7 @@ const (
 	statusSuccess         = 1
 	statusFailure         = 2
 	activityOther         = 99
+	userTypeOther         = 99 // user.type_id Other, used for an IAM role
 
 	statusNameSuccess = "Success"
 	statusNameFailure = "Failure"
@@ -199,11 +200,11 @@ func (b *builder) actor() error {
 		return unconvertible("userIdentity.sessionContext.attributes.mfaAuthenticated", "is neither \"true\" nor \"false\"")
 	}
 	if c, _ := b.t.peekString("userIdentity.sessionContext.attributes.creationDate"); c != "" {
-		ms, err := b.t.timeMillis("userIdentity.sessionContext.attributes.creationDate")
+		ms, exact, err := b.t.timeMillis("userIdentity.sessionContext.attributes.creationDate")
 		if err != nil {
 			return err
 		}
-		b.t.place("userIdentity.sessionContext.attributes.creationDate", "actor.session.created_time")
+		b.t.placeTime("userIdentity.sessionContext.attributes.creationDate", "actor.session.created_time", exact)
 		b.set("actor.session.created_time", ms)
 	}
 	return nil
@@ -396,7 +397,7 @@ func (b *builder) accountChange(name string, millis int64) (int, error) {
 			return 0, err
 		}
 		b.set("user.type", "Role")
-		b.set("user.type_id", activityOther)
+		b.set("user.type_id", userTypeOther)
 	default:
 		b.copyActorUser()
 	}

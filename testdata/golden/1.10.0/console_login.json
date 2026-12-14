@@ -52,14 +52,18 @@
  "time": 1688991795000,
  "type_uid": 300201,
  "unmapped": {
-  "additionalEventData.LoginTo": "\"https://console.aws.amazon.com/console/home\"",
-  "additionalEventData.MobileVersion": "\"No\"",
-  "eventCategory": "\"Management\"",
-  "eventType": "\"AwsConsoleSignIn\"",
-  "managementEvent": "true",
-  "readOnly": "false",
-  "requestParameters": "null",
-  "tlsDetails": "{\"cipherSuite\":\"TLS_AES_128_GCM_SHA256\",\"clientProvidedHostHeader\":\"signin.aws.amazon.com\",\"tlsVersion\":\"TLSv1.3\"}"
+  "additionalEventData.LoginTo": "https://console.aws.amazon.com/console/home",
+  "additionalEventData.MobileVersion": "No",
+  "eventCategory": "Management",
+  "eventType": "AwsConsoleSignIn",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters": null,
+  "tlsDetails": {
+   "cipherSuite": "TLS_AES_128_GCM_SHA256",
+   "clientProvidedHostHeader": "signin.aws.amazon.com",
+   "tlsVersion": "TLSv1.3"
+  }
  },
  "user": {
   "account": {

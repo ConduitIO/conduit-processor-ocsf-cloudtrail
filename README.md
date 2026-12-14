@@ -57,13 +57,51 @@ Event also `metadata.profiles: [cloud]`.
 | `resources[i].ARN`, `.type`, `.accountId` (API Activity) | `resources[i].uid`, `.type`, `.owner.account.uid` |
 
 **Nothing is dropped** (invariant 6). Every field the mapping does not place
-goes to `unmapped`, keyed by its original path, with its value as JSON text.
-Examples are `"requestParameters.policyDocument"`, `"readOnly": "false"` and
-`"tlsDetails": "{...}"`. A key that contains `.`, `[`, `]` or `\` is escaped
-with `\`, so every path is unambiguous. An event with an empty object key has
-no path, so it is refused with `ocsf.cloudtrail.payload_invalid`. A property
-test checks that every source field is either placed or recoverable from
+goes to `unmapped`, keyed by its original path, with its **original value**:
+objects, arrays, strings, booleans, null, and numbers as `json.Number`. For
+example `"requestParameters.policyDocument": "{...}"`, `"readOnly": false`,
+`"tlsDetails": {"tlsVersion": "TLSv1.3", ...}`. Values are not re-encoded
+as JSON text, so a SIEM or the Security Lake writer gets them as they were.
+Numbers stay exact across the host boundary: processor SDK v0.10.2 always
+sends structured values v2, which carries an integer as int64 and any other
+number as its original literal. Under v1 (protobuf Struct, float64) an
+integer outside ±(2^53−1) is refused, never rounded.
+`TestUnmappedNumbersCrossTheHostBoundaryExactly` pins both. The host must
+speak v2 too: Conduit v0.21.0 and later do. With them, an event carrying
+`9007199254740993` and `0.1000000000000000055511151231257827` reached the
+destination exactly, through this processor and `ocsf-validate` (checked
+with Conduit main, `38e8dba`). Conduit 0.20.4 speaks v1, so the same record
+went to the DLQ with "outside the safe integer range ... it would be rounded".
+
+A key that contains `.`, `[`, `]` or `\` is escaped with `\`, so every path
+is unambiguous. An event with an empty object key has no path, so it is
+refused with `ocsf.cloudtrail.payload_invalid`. A property test checks that
+every source field is either placed or present, with the same value, in
 `unmapped`.
+
+**Times.** `time` and `actor.session.created_time` are epoch milliseconds. A
+CloudTrail time is *placed* only when the milliseconds hold all of it: no
+digits below a millisecond, and a UTC offset of zero (`Z` or `+00:00`).
+Otherwise the milliseconds are still set and the original string stays in
+`unmapped` under its path (`eventTime`,
+`userIdentity.sessionContext.attributes.creationDate`), so neither a digit
+nor an offset is lost. A time that is missing or not RFC 3339 fails with
+`_unconvertible` (see `TestTimePrecision`).
+
+### Activity choices
+
+- **STS `AssumeRole` and friends: Logon (1), not Account Switch (7).** OCSF
+  1.10.0 added Account Switch to Authentication for "a utility or service
+  switched the user account", the `su`/`sudo` case. It does not exist in
+  1.3.0, and an AssumeRole call does not switch the caller's account. It
+  authenticates the caller and issues credentials for a new role session,
+  which is "a new logon session was requested". Both builds use Logon, so the
+  two versions agree; the assumed role is in `session.issuer`.
+- **`UpdateLoginProfile`: Password Change, not Password Reset.** CloudTrail
+  does not say whether an administrator set another user's password (a reset)
+  or the user changed their own; the request carries no such flag. Password
+  Change is the activity that holds for both. `CreateLoginProfile` and
+  `ChangePassword` use it too.
 
 ## Failures
 

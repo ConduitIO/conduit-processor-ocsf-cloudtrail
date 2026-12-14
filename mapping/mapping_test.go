@@ -166,25 +166,15 @@ func leaves(v any, path string, out map[string]any) {
 
 // checkNothingDropped is the invariant 6 property: every source leaf is
 // placed (and its value is at the output path) or inside an unmapped entry
-// whose JSON decodes to exactly the source subtree.
+// whose value is exactly the source subtree.
 func checkNothingDropped(t tb, src map[string]any, res *Result) {
 	t.Helper()
 	tr := &tracker{src: src}
 	um, _ := res.Event["unmapped"].(map[string]any)
-	for k, raw := range um {
-		s, ok := raw.(string)
-		if !ok {
-			t.Fatalf("unmapped[%q] is not a string", k)
-		}
-		d := json.NewDecoder(strings.NewReader(s))
-		d.UseNumber()
-		var got any
-		if err := d.Decode(&got); err != nil {
-			t.Fatalf("unmapped[%q] is not JSON: %v", k, err)
-		}
+	for k, got := range um {
 		want, ok := tr.get(k)
 		if !ok || !reflect.DeepEqual(got, want) {
-			t.Fatalf("unmapped[%q] = %s, source has %v", k, s, want)
+			t.Fatalf("unmapped[%q] = %#v, source has %#v", k, got, want)
 		}
 	}
 	out := &tracker{src: res.Event}
@@ -441,6 +431,58 @@ func TestMissingRequiredFallsBackToBaseEvent(t *testing.T) {
 		}
 		checkNothingDropped(t, src, res)
 	}
+}
+
+// TestTimePrecision: a time is placed only when its milliseconds hold all of
+// it. Otherwise time still gets the milliseconds and the original string
+// stays in unmapped (invariant 6).
+func TestTimePrecision(t *testing.T) {
+	for _, tc := range []struct {
+		in    string
+		ms    int64
+		exact bool
+	}{
+		{"2023-07-10T12:23:15Z", 1688991795000, true},
+		{"2023-07-10T12:23:15.123Z", 1688991795123, true},
+		{"2023-07-10T12:23:15.120000Z", 1688991795120, true},
+		{"2023-07-10T12:23:15+00:00", 1688991795000, true},
+		{"2023-07-10T12:23:15.1234Z", 1688991795123, false},
+		{"2023-07-10T14:23:15+02:00", 1688991795000, false},
+	} {
+		for _, v := range versions {
+			src := sample(t, "list_users")
+			src["eventTime"] = tc.in
+			res, err := mapper(t, v).Map(src)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if res.Event["time"] != tc.ms {
+				t.Fatalf("%s: time %v, want %d", tc.in, res.Event["time"], tc.ms)
+			}
+			_, placed := res.Placed["eventTime"]
+			kept, inUnmapped := res.Event["unmapped"].(map[string]any)["eventTime"]
+			if placed != tc.exact || inUnmapped == tc.exact || (inUnmapped && kept != tc.in) {
+				t.Fatalf("%s: placed %v, unmapped %v %v", tc.in, placed, inUnmapped, kept)
+			}
+			checkNothingDropped(t, src, res)
+		}
+	}
+	// the same rule for the session creation date, next to a placed sibling
+	src := sample(t, "assume_role")
+	setPath(t, src, "userIdentity.sessionContext.attributes.mfaAuthenticated", "false")
+	setPath(t, src, "userIdentity.sessionContext.attributes.creationDate", "2023-07-10T11:59:59.0000001Z")
+	res, err := mapper(t, ocsf.Version1100).Map(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const p = "userIdentity.sessionContext.attributes.creationDate"
+	if _, placed := res.Placed[p]; placed {
+		t.Fatal("inexact creationDate placed")
+	}
+	if res.Event["unmapped"].(map[string]any)[p] != "2023-07-10T11:59:59.0000001Z" {
+		t.Fatalf("inexact creationDate not kept: %v", res.Event["unmapped"])
+	}
+	checkNothingDropped(t, src, res)
 }
 
 func TestEmptyKeyRefused(t *testing.T) {
