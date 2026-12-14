@@ -2,7 +2,7 @@ VERSION=$(shell git describe --tags --dirty --always)
 
 .PHONY: build
 build:
-	GOARCH=wasm GOOS=wasip1 go build -o conduit-processor-processorname.wasm cmd/processor/main.go
+	GOARCH=wasm GOOS=wasip1 go build -o conduit-processor-ocsf-cloudtrail.wasm cmd/processor/main.go
 
 .PHONY: test
 test:
@@ -11,6 +11,11 @@ test:
 .PHONY: generate
 generate:
 	go generate ./...
+
+.PHONY: fuzz
+fuzz:
+	go test ./mapping -run XXX -fuzz FuzzMap -fuzztime 30s
+	go test . -run XXX -fuzz FuzzProcess -fuzztime 30s
 
 .PHONY: install-tools
 install-tools:

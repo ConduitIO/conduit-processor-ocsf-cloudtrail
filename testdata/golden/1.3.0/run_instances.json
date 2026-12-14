@@ -1,0 +1,122 @@
+{
+ "activity_id": 1,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "RunInstances",
+  "request": {
+   "uid": "b22f234c-cb1a-4cfc-8605-5ac533f6b84d"
+  },
+  "service": {
+   "name": "ec2.amazonaws.com"
+  }
+ },
+ "category_uid": 6,
+ "class_uid": 6003,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "APN/1.0 HashiCorp/1.0 Terraform/1.1.2 (+https://www.terraform.io) terraform-provider-aws/3.76.1 (+https://registry.terraform.io/providers/hashicorp/aws) aws-sdk-go/1.44.157 (go1.19.3; linux; amd64) stratus-red-team_6a7ec681-49a5-4403-99a2-d3c1229e8063 HashiCorp-terraform-exec/0.17.3"
+ },
+ "metadata": {
+  "event_code": "RunInstances",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "4a131b73-a4cd-44ce-8757-e3ad55c22e43",
+  "version": "1.3.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Failure",
+ "status_code": "Client.InvalidParameterValue",
+ "status_detail": "Value (stratus-red-team-ec2-steal-credentials-instance) for parameter iamInstanceProfile.name is invalid. Invalid IAM Instance Profile name",
+ "status_id": 2,
+ "time": 1688990116000,
+ "type_uid": 600301,
+ "unmapped": {
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": false,
+  "requestParameters": {
+   "blockDeviceMapping": {},
+   "clientToken": "C75407B7-621F-4F77-8BF7-635FD3F04F74",
+   "creditSpecification": {
+    "cpuCredits": "unlimited"
+   },
+   "disableApiStop": false,
+   "disableApiTermination": false,
+   "ebsOptimized": false,
+   "hibernationOptions": {
+    "configured": false
+   },
+   "iamInstanceProfile": {
+    "name": "stratus-red-team-ec2-steal-credentials-instance"
+   },
+   "instanceType": "t3.micro",
+   "instancesSet": {
+    "items": [
+     {
+      "imageId": "ami-029eb80bc237bec6f",
+      "maxCount": 1,
+      "minCount": 1
+     }
+    ]
+   },
+   "monitoring": {
+    "enabled": false
+   },
+   "networkInterfaceSet": {
+    "items": [
+     {
+      "deleteOnTermination": false,
+      "deviceIndex": 0,
+      "networkInterfaceId": "eni-076fa9fb98a2500a7"
+     }
+    ]
+   },
+   "tagSpecificationSet": {
+    "items": [
+     {
+      "resourceType": "instance",
+      "tags": [
+       {
+        "key": "StratusRedTeam",
+        "value": "true"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "ec2.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
+ }
+}

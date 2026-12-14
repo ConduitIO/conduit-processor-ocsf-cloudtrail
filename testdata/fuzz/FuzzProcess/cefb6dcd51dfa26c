@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("{\"eventType\":\"AwsApiCall\",\"eventName\":\"0\",\"eventTime\":\"0000-01-10T0:00:00Z\"}")

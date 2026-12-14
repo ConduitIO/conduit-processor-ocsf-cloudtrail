@@ -1,0 +1,61 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5U6Q3TMDR",
+  "arn": "arn:aws:iam::123837392027:user/benjamin",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQZ7NSC8Q4X21BJ",
+  "userName": "benjamin",
+  "sessionContext": {
+   "sessionIssuer": {},
+   "webIdFederationData": {},
+   "attributes": {
+    "creationDate": "2023-07-10T11:42:31Z",
+    "mfaAuthenticated": "true"
+   }
+  }
+ },
+ "eventTime": "2023-07-10T11:42:44Z",
+ "eventSource": "s3.amazonaws.com",
+ "eventName": "GetBucketPublicAccessBlock",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "10.248.16.43",
+ "userAgent": "[S3Console/0.4, aws-internal/3 aws-sdk-java/1.12.488 Linux/5.4.247-169.350.amzn2int.x86_64 OpenJDK_64-Bit_Server_VM/25.372-b08 java/1.8.0_372 vendor/Oracle_Corporation cfg/retry-mode/standard]",
+ "errorCode": "NoSuchPublicAccessBlockConfiguration",
+ "errorMessage": "The public access block configuration was not found",
+ "requestParameters": {
+  "publicAccessBlock": "",
+  "bucketName": "invictus-aws-2022-10-27-quygr",
+  "Host": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com"
+ },
+ "responseElements": null,
+ "additionalEventData": {
+  "SignatureVersion": "SigV4",
+  "CipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "bytesTransferredIn": 0,
+  "AuthenticationMethod": "AuthHeader",
+  "x-amz-id-2": "S39k1yWIHzDgb2XqanI+Jv0NWXHBiE68rCfcumquhp3oqZCrsZj4hEghKRikf5McHgRVNYsFBmg=",
+  "bytesTransferredOut": 359
+ },
+ "requestID": "NDWT6HCWYNQAHGDJ",
+ "eventID": "8ca35bec-bc01-4a58-beca-6f8a16907e98",
+ "readOnly": true,
+ "resources": [
+  {
+   "accountId": "123837392027",
+   "type": "AWS::S3::Bucket",
+   "ARN": "arn:aws:s3:::invictus-aws-2022-10-27-quygr"
+  }
+ ],
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "vpcEndpointId": "vpce-f40dc59d",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com"
+ }
+}

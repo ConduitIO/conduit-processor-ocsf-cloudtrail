@@ -1,0 +1,82 @@
+{
+ "activity_id": 1,
+ "actor": {
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+   "name": "bert-jan",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5AU2ZV3IE",
+   "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+  }
+ },
+ "api": {
+  "operation": "AssumeRole",
+  "request": {
+   "uid": "e4ca758e-8abd-4be9-aeb1-04e7c92ed72e"
+  },
+  "service": {
+   "name": "sts.amazonaws.com"
+  }
+ },
+ "category_uid": 3,
+ "class_uid": 3002,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "stratus-red-team_39f95f43-cd2f-4beb-b69e-be60b6fe1f57"
+ },
+ "metadata": {
+  "event_code": "AssumeRole",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "e4bad408-6272-4892-bf47-bd41b435ce40",
+  "version": "1.10.0"
+ },
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "192.168.10.20"
+ },
+ "status": "Failure",
+ "status_code": "AccessDenied",
+ "status_detail": "User: arn:aws:iam::123837392027:user/bert-jan is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::123837392027:role/stratus-red-team-ec2-get-password-data-role",
+ "status_id": 2,
+ "time": 1688990082000,
+ "type_uid": 300201,
+ "unmapped": {
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": true,
+  "requestParameters": null,
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "sts.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  }
+ },
+ "user": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "credential_uid": "AKIATFQR7NSC8Q4X20BJ",
+  "name": "bert-jan",
+  "type": "IAMUser",
+  "uid": "AIDATFQR7NSC5AU2ZV3IE",
+  "uid_alt": "arn:aws:iam::123837392027:user/bert-jan"
+ }
+}

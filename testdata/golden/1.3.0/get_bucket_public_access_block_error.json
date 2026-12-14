@@ -1,0 +1,102 @@
+{
+ "activity_id": 2,
+ "actor": {
+  "session": {
+   "created_time": 1688989351000,
+   "is_mfa": true
+  },
+  "user": {
+   "account": {
+    "uid": "123837392027"
+   },
+   "credential_uid": "AKIATFQZ7NSC8Q4X21BJ",
+   "name": "benjamin",
+   "type": "IAMUser",
+   "uid": "AIDATFQR7NSC5U6Q3TMDR",
+   "uid_alt": "arn:aws:iam::123837392027:user/benjamin"
+  }
+ },
+ "api": {
+  "operation": "GetBucketPublicAccessBlock",
+  "request": {
+   "uid": "NDWT6HCWYNQAHGDJ"
+  },
+  "service": {
+   "name": "s3.amazonaws.com"
+  }
+ },
+ "category_uid": 6,
+ "class_uid": 6003,
+ "cloud": {
+  "account": {
+   "uid": "123837392027"
+  },
+  "provider": "AWS",
+  "region": "us-east-1"
+ },
+ "http_request": {
+  "user_agent": "[S3Console/0.4, aws-internal/3 aws-sdk-java/1.12.488 Linux/5.4.247-169.350.amzn2int.x86_64 OpenJDK_64-Bit_Server_VM/25.372-b08 java/1.8.0_372 vendor/Oracle_Corporation cfg/retry-mode/standard]"
+ },
+ "metadata": {
+  "event_code": "GetBucketPublicAccessBlock",
+  "log_version": "1.08",
+  "product": {
+   "name": "CloudTrail",
+   "vendor_name": "AWS"
+  },
+  "profiles": [
+   "cloud"
+  ],
+  "uid": "8ca35bec-bc01-4a58-beca-6f8a16907e98",
+  "version": "1.3.0"
+ },
+ "resources": [
+  {
+   "owner": {
+    "account": {
+     "uid": "123837392027"
+    }
+   },
+   "type": "AWS::S3::Bucket",
+   "uid": "arn:aws:s3:::invictus-aws-2022-10-27-quygr"
+  }
+ ],
+ "severity_id": 1,
+ "src_endpoint": {
+  "ip": "10.248.16.43"
+ },
+ "status": "Failure",
+ "status_code": "NoSuchPublicAccessBlockConfiguration",
+ "status_detail": "The public access block configuration was not found",
+ "status_id": 2,
+ "time": 1688989364000,
+ "type_uid": 600302,
+ "unmapped": {
+  "additionalEventData": {
+   "AuthenticationMethod": "AuthHeader",
+   "CipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "SignatureVersion": "SigV4",
+   "bytesTransferredIn": 0,
+   "bytesTransferredOut": 359,
+   "x-amz-id-2": "S39k1yWIHzDgb2XqanI+Jv0NWXHBiE68rCfcumquhp3oqZCrsZj4hEghKRikf5McHgRVNYsFBmg="
+  },
+  "eventCategory": "Management",
+  "eventType": "AwsApiCall",
+  "managementEvent": true,
+  "readOnly": true,
+  "requestParameters": {
+   "Host": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com",
+   "bucketName": "invictus-aws-2022-10-27-quygr",
+   "publicAccessBlock": ""
+  },
+  "responseElements": null,
+  "tlsDetails": {
+   "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+   "clientProvidedHostHeader": "invictus-aws-2022-10-27-quygr.s3.us-east-1.amazonaws.com",
+   "tlsVersion": "TLSv1.2"
+  },
+  "userIdentity.sessionContext.sessionIssuer": {},
+  "userIdentity.sessionContext.webIdFederationData": {},
+  "vpcEndpointId": "vpce-f40dc59d"
+ }
+}

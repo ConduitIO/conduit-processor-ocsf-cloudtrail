@@ -1,0 +1,31 @@
+{
+ "eventVersion": "1.08",
+ "userIdentity": {
+  "type": "IAMUser",
+  "principalId": "AIDATFQR7NSC5U6Q3TMDR",
+  "arn": "arn:aws:iam::123837392027:user/benjamin",
+  "accountId": "123837392027",
+  "accessKeyId": "AKIATFQR7NSCUXC3DDDP",
+  "userName": "benjamin"
+ },
+ "eventTime": "2023-07-10T11:43:33Z",
+ "eventSource": "iam.amazonaws.com",
+ "eventName": "ListUsers",
+ "awsRegion": "us-east-1",
+ "sourceIPAddress": "10.248.16.43",
+ "userAgent": "Boto3/1.26.165 Python/3.10.6 Linux/5.19.0-46-generic Botocore/1.29.165",
+ "requestParameters": null,
+ "responseElements": null,
+ "requestID": "fd7ec609-e7ab-4152-a56d-ec20b1845da3",
+ "eventID": "4a81a319-3f88-4f76-a01d-4f206b7e1c0d",
+ "readOnly": true,
+ "eventType": "AwsApiCall",
+ "managementEvent": true,
+ "recipientAccountId": "123837392027",
+ "eventCategory": "Management",
+ "tlsDetails": {
+  "tlsVersion": "TLSv1.2",
+  "cipherSuite": "ECDHE-RSA-AES128-GCM-SHA256",
+  "clientProvidedHostHeader": "iam.amazonaws.com"
+ }
+}
