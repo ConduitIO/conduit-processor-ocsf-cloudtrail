@@ -139,3 +139,15 @@ writer derives the schema from `metadata.version` and `class_uid`.
 - Fuzz: `FuzzMap` (mapping) and `FuzzProcess` (payload decoder to
   ocsf-validate), 30 s each in CI (`make fuzz`).
 - `make build`: `conduit-processor-ocsf-cloudtrail.wasm`.
+
+## Releasing
+
+Push a tag `vX.Y.Z` on `main`. `.github/workflows/publish.yml` then:
+
+1. creates the GitHub release;
+2. builds the WASM module with the tag stamped into `Specification().Version` (the build fails if the stamp does not land);
+3. packages it as `conduit-processor-ocsf-cloudtrail_X.Y.Z_wasip1_wasm.tar.gz` and signs it with cosign (keyless, as this repository's `publish.yml` at the tag);
+4. adds SLSA provenance;
+5. opens a pull request on ConduitIO/conduit-connector-registry that adds the version to `index/processors/ocsf-cloudtrail.json`.
+
+The tag is the only version source: there is no version file to bump. The first release registers the name `ocsf-cloudtrail`, and the registry pull request needs a maintainer's naming review.
