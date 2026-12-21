@@ -4,7 +4,7 @@ go 1.26.11
 
 require (
 	github.com/conduitio/conduit-commons v0.14.0
-	github.com/conduitio/conduit-processor-ocsf-validate v0.0.0-20261214224053-bf440a47b44a
+	github.com/conduitio/conduit-processor-ocsf-validate v0.1.0
 	github.com/conduitio/conduit-processor-sdk v0.10.2
 	pgregory.net/rapid v1.3.0
 )
